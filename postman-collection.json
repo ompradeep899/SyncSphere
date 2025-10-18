@@ -1,0 +1,181 @@
+{
+  "info": {
+    "name": "Email Onebox API",
+    "description": "Complete API collection for Email Onebox system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Get Account Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/accounts/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "accounts", "status"]
+        }
+      }
+    },
+    {
+      "name": "Search Emails",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/search?q=test&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "test"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Recent Emails",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/recent/list?limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "recent", "list"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Email by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/{{emailId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "{{emailId}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Suggested Reply",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/{{emailId}}/suggest-reply",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "{{emailId}}", "suggest-reply"]
+        }
+      }
+    },
+    {
+      "name": "Update Email Category",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"interested\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/{{emailId}}/category",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "{{emailId}}", "category"]
+        }
+      }
+    },
+    {
+      "name": "Get Email Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/stats/overview",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "stats", "overview"]
+        }
+      }
+    },
+    {
+      "name": "Get Emails by Category - Interested",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/category/interested?limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "category", "interested"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search with Filters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/emails/search?accountId=account1&folder=INBOX&category=interested",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "emails", "search"],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "account1"
+            },
+            {
+              "key": "folder",
+              "value": "INBOX"
+            },
+            {
+              "key": "category",
+              "value": "interested"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

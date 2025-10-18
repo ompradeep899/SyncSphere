@@ -1,0 +1,38 @@
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+
+# Email Accounts (IMAP)
+EMAIL_ACCOUNT_1_HOST=imap.gmail.com
+EMAIL_ACCOUNT_1_PORT=993
+EMAIL_ACCOUNT_1_USER=your-email1@gmail.com
+EMAIL_ACCOUNT_1_PASSWORD=your-app-password1
+EMAIL_ACCOUNT_1_TLS=true
+
+EMAIL_ACCOUNT_2_HOST=imap.outlook.com
+EMAIL_ACCOUNT_2_PORT=993
+EMAIL_ACCOUNT_2_USER=your-email2@outlook.com
+EMAIL_ACCOUNT_2_PASSWORD=your-app-password2
+EMAIL_ACCOUNT_2_TLS=true
+
+# Elasticsearch
+ELASTICSEARCH_URL=http://localhost:9200
+ELASTICSEARCH_INDEX=emails
+
+# Slack Integration
+SLACK_BOT_TOKEN=xoxb-your-slack-bot-token
+SLACK_CHANNEL=#email-notifications
+
+# Webhook Configuration
+WEBHOOK_URL=https://webhook.site/your-unique-url
+
+# AI Configuration
+OPENAI_API_KEY=your-openai-api-key
+PINECONE_API_KEY=your-pinecone-api-key
+PINECONE_ENVIRONMENT=your-pinecone-environment
+PINECONE_INDEX=email-vectors
+
+# Product Information for RAG
+PRODUCT_NAME=Your Product
+MEETING_LINK=https://cal.com/example
+COMPANY_NAME=Your Company
